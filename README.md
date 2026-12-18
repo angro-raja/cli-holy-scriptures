@@ -27,3 +27,9 @@ Open a new terminal window after installation.
 - `holy -faith`
 - `holy -love`
 - `holy -guidance`
+
+## Uninstall (PowerShell)
+
+```powershell
+irm https://raw.githubusercontent.com/angro-raja/cmd-bible/main/uninstall.ps1 | iex
+```
