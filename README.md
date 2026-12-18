@@ -5,8 +5,10 @@ Simple Windows CLI tool (`holy`) for KJV Bible verses.
 ## Install (PowerShell)
 
 ```powershell
-irm [https://raw.githubusercontent.com/angro-raja/cmd-bible/main/install.ps1](https://raw.githubusercontent.com/angro-raja/cmd-bible/main/install.ps1) | iex
+irm https://raw.githubusercontent.com/angro-raja/cmd-bible/main/install.ps1 | iex
 ```
+
+Open a new terminal window after installation.
 
 ## Usage (CMD)
 
