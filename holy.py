@@ -2,13 +2,20 @@
 import os
 import random
 import sys
+import time
 import urllib.request
+import winreg
 
 BASE_DIR = os.path.join(
     os.environ.get("LOCALAPPDATA") or os.path.dirname(os.path.abspath(__file__)),
     "holy",
 )
 BIBLE_PATH = os.path.join(BASE_DIR, "kjv.json")
+DAILY_STAMP_PATH = os.path.join(BASE_DIR, "last_daily.txt")
+BAT_PATH = os.path.join(BASE_DIR, "holy.bat")
+AUTORUN_KEY = r"Software\Microsoft\Command Processor"
+AUTORUN_CMD = f'"{BAT_PATH}" --daily'
+SECONDS_24H = 24 * 60 * 60
 
 URLS = [
     "https://raw.githubusercontent.com/thiagobodruk/bible/master/json/en_kjv.json",
@@ -79,11 +86,11 @@ def ensure_bible() -> str:
     raise RuntimeError(f"Could not download KJV JSON ({last_err})")
 
 
-def load_bible_map() -> dict[str, str]:
+def load_bible_map() -> dict[str, tuple[str, str]]:
     with open(ensure_bible(), "r", encoding="utf-8-sig") as f:
         raw = json.load(f)
 
-    verses: dict[str, str] = {}
+    verses: dict[str, tuple[str, str]] = {}
     if isinstance(raw, list):
         for book in raw:
             if not isinstance(book, dict):
@@ -93,10 +100,8 @@ def load_bible_map() -> dict[str, str]:
                 if isinstance(ch, list):
                     for v_idx, txt in enumerate(ch, start=1):
                         if isinstance(txt, str) and txt.strip():
-                            verses[f"{name} {c_idx}:{v_idx}".lower()] = (
-                                f"{name} {c_idx}:{v_idx}",
-                                txt.strip(),
-                            )
+                            ref = f"{name} {c_idx}:{v_idx}"
+                            verses[ref.lower()] = (ref, txt.strip())
                 elif isinstance(ch, dict):
                     c_num = ch.get("chapter", c_idx)
                     for v in ch.get("verses") or []:
@@ -107,18 +112,86 @@ def load_bible_map() -> dict[str, str]:
     return verses
 
 
+def read_autorun() -> str:
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, AUTORUN_KEY, 0, winreg.KEY_READ) as key:
+            val, _ = winreg.QueryValueEx(key, "AutoRun")
+            return str(val or "")
+    except FileNotFoundError:
+        return ""
+
+
+def write_autorun(value: str) -> None:
+    with winreg.CreateKey(winreg.HKEY_CURRENT_USER, AUTORUN_KEY) as key:
+        if value.strip():
+            winreg.SetValueEx(key, "AutoRun", 0, winreg.REG_SZ, value.strip())
+        else:
+            try:
+                winreg.DeleteValue(key, "AutoRun")
+            except FileNotFoundError:
+                pass
+
+
+def enable_daily() -> None:
+    current = read_autorun()
+    parts = [p.strip() for p in current.split("&") if p.strip()]
+    if not any("holy.bat" in p.lower() and "--daily" in p.lower() for p in parts):
+        parts.append(AUTORUN_CMD)
+    write_autorun(" & ".join(parts))
+    print("Daily verse enabled (shows once every 24h when opening CMD).")
+
+
+def disable_daily() -> None:
+    current = read_autorun()
+    parts = [
+        p.strip()
+        for p in current.split("&")
+        if p.strip() and not ("holy.bat" in p.lower() and "--daily" in p.lower())
+    ]
+    write_autorun(" & ".join(parts))
+    print("Daily verse disabled.")
+
+
+def should_run_daily() -> bool:
+    try:
+        with open(DAILY_STAMP_PATH, "r", encoding="utf-8") as f:
+            last_ts = float(f.read().strip())
+        return (time.time() - last_ts) >= SECONDS_24H
+    except Exception:
+        return True
+
+
+def mark_daily_shown() -> None:
+    os.makedirs(BASE_DIR, exist_ok=True)
+    with open(DAILY_STAMP_PATH, "w", encoding="utf-8") as f:
+        f.write(str(time.time()))
+
+
 def main() -> int:
     arg = (sys.argv[1] if len(sys.argv) > 1 else "").strip().lower()
-    topic = arg[1:] if arg.startswith("-") else ""
 
+    if arg == "/enabledaily":
+        enable_daily()
+        return 0
+    if arg == "/disabledaily":
+        disable_daily()
+        return 0
+    if arg == "--daily":
+        if not should_run_daily():
+            return 0
+        mark_daily_shown()
+        arg = ""
+
+    topic = arg[1:] if arg.startswith("-") else ""
     if arg and not topic:
-        print("Usage: holy [-fear|-courage|-strength|-peace|-wisdom|-hope|-faith|-love|-guidance]")
+        print("Usage: holy [-fear|-courage|-strength|-peace|-wisdom|-hope|-faith|-love|-guidance|/enabledaily|/disabledaily]")
         return 1
 
     try:
         bible = load_bible_map()
     except Exception as exc:
-        print(f"[error] {exc}", file=sys.stderr)
+        if "--daily" not in sys.argv:
+            print(f"[error] {exc}", file=sys.stderr)
         return 1
 
     pool_refs = TOPICS.get(topic) if topic else CURATED
