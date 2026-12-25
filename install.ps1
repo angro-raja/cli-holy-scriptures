@@ -1,6 +1,6 @@
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
-$raw = "https://raw.githubusercontent.com/angro-raja/cmd-bible/main"
+$raw = "https://raw.githubusercontent.com/angro-raja/cli-scripture/main"
 $dir = Join-Path $env:LOCALAPPDATA "holy"
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 foreach ($f in @("holy.py", "holy.bat")) {

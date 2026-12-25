@@ -28,4 +28,4 @@ if (Test-Path $dir) {
     Remove-Item -Path $dir -Recurse -Force
 }
 
-Write-Output "Uninstalled cmd-bible (holy)."
+Write-Output "Uninstalled cli-scripture (holy)."

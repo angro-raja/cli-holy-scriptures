@@ -72,7 +72,7 @@ def ensure_bible() -> str:
     last_err = None
     for url in URLS:
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "cmd-bible/1.0"})
+            req = urllib.request.Request(url, headers={"User-Agent": "cli-scripture/1.0"})
             with urllib.request.urlopen(req, timeout=20) as resp:
                 data = resp.read()
             json.loads(data.decode("utf-8-sig"))
@@ -138,7 +138,7 @@ def enable_daily() -> None:
     if not any("holy.bat" in p.lower() and "--daily" in p.lower() for p in parts):
         parts.append(AUTORUN_CMD)
     write_autorun(" & ".join(parts))
-    print("Daily verse enabled (shows once every 24h when opening CMD).")
+    print("Daily verse enabled (shows once every 24h when opening CLI).")
 
 
 def disable_daily() -> None:

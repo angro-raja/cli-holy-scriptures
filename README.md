@@ -1,19 +1,19 @@
-# cmd-bible
+# cli-scripture
 
 Simple Windows CLI tool (`holy`) for KJV Bible verses.
 
 ## Install (PowerShell)
 
 ```powershell
-irm https://raw.githubusercontent.com/angro-raja/cmd-bible/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/angro-raja/cli-scripture/main/install.ps1 | iex
 ```
 
 Open a new terminal window after installation.
 
-## Usage (CMD)
+## Usage (CLI)
 
 - `holy` — random curated verse
-- `holy /enabledaily` — show a random verse once every 24h when opening CMD
+- `holy /enabledaily` — show a random verse once every 24h when opening CLI
 - `holy /disabledaily` — disable automatic daily verse
 
 ### Topics
@@ -31,5 +31,5 @@ Open a new terminal window after installation.
 ## Uninstall (PowerShell)
 
 ```powershell
-irm https://raw.githubusercontent.com/angro-raja/cmd-bible/main/uninstall.ps1 | iex
+irm https://raw.githubusercontent.com/angro-raja/cli-scripture/main/uninstall.ps1 | iex
 ```
