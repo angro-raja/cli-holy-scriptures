@@ -28,4 +28,4 @@ if (Test-Path $dir) {
     Remove-Item -Path $dir -Recurse -Force
 }
 
-Write-Output "Uninstalled cli-holy-scripture-generator (holy)."
+Write-Output "Uninstalled cli-holy-scriptures (holy)."
