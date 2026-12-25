@@ -72,7 +72,7 @@ def ensure_bible() -> str:
     last_err = None
     for url in URLS:
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "cli-scripture/1.0"})
+            req = urllib.request.Request(url, headers={"User-Agent": "cli-holy-scripture-generator/1.0"})
             with urllib.request.urlopen(req, timeout=20) as resp:
                 data = resp.read()
             json.loads(data.decode("utf-8-sig"))

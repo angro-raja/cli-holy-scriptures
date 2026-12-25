@@ -1,11 +1,11 @@
-# cli-scripture
+# cli-holy-scripture-generator
 
 Simple Windows CLI tool (`holy`) for KJV Bible verses.
 
 ## Install (PowerShell)
 
 ```powershell
-irm https://raw.githubusercontent.com/angro-raja/cli-scripture/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/angro-raja/cli-holy-scripture-generator/main/install.ps1 | iex
 ```
 
 Open a new terminal window after installation.
@@ -31,5 +31,5 @@ Open a new terminal window after installation.
 ## Uninstall (PowerShell)
 
 ```powershell
-irm https://raw.githubusercontent.com/angro-raja/cli-scripture/main/uninstall.ps1 | iex
+irm https://raw.githubusercontent.com/angro-raja/cli-holy-scripture-generator/main/uninstall.ps1 | iex
 ```
