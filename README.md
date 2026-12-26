@@ -1,8 +1,12 @@
-# cli-holy-scriptures
+# cli-holy-scriptures (`holy`)
 
-Simple Windows CLI tool (`holy`) for KJV Bible verses.
+**Simple, fast Windows CLI tool for random curated and topic-based KJV Bible verses.**
 
-## Install (PowerShell)
+Zero clutter, instant terminal output, optional automatic daily verse every 24 hours, and one-line PowerShell install & uninstall.
+
+---
+
+## Install (One-Line PowerShell)
 
 ```powershell
 irm https://raw.githubusercontent.com/angro-raja/cli-holy-scriptures/main/install.ps1 | iex
@@ -10,26 +14,37 @@ irm https://raw.githubusercontent.com/angro-raja/cli-holy-scriptures/main/instal
 
 Open a new terminal window after installation.
 
-## Usage (CLI)
-
-- `holy` — random curated verse
-- `holy /enabledaily` — show a random verse once every 24h when opening CLI
-- `holy /disabledaily` — disable automatic daily verse
-
-### Topics
-
-- `holy -fear`
-- `holy -courage`
-- `holy -strength`
-- `holy -peace`
-- `holy -wisdom`
-- `holy -hope`
-- `holy -faith`
-- `holy -love`
-- `holy -guidance`
-
-## Uninstall (PowerShell)
+## Uninstall (One-Line PowerShell)
 
 ```powershell
 irm https://raw.githubusercontent.com/angro-raja/cli-holy-scriptures/main/uninstall.ps1 | iex
 ```
+
+---
+
+## Usage
+
+| Command | Description |
+| --- | --- |
+| `holy` | Print a random curated KJV Bible verse |
+| `holy /enabledaily` | Automatically show a daily verse once every 24 hours when opening the CLI |
+| `holy /disabledaily` | Disable the automatic daily verse |
+
+### Topic Filters
+
+| Command | Theme |
+| --- | --- |
+| `holy -fear` | Overcoming fear |
+| `holy -courage` | Courage & boldness |
+| `holy -strength` | Strength & perseverance |
+| `holy -peace` | Peace & calm |
+| `holy -wisdom` | Wisdom & discernment |
+| `holy -hope` | Hope & renewal |
+| `holy -faith` | Faith & trust |
+| `holy -love` | Love & compassion |
+| `holy -guidance` | Guidance & direction |
+
+## Requirements
+
+- **Windows 10 / 11**
+- **Python 3** available in `PATH`
